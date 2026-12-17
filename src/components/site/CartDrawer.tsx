@@ -177,9 +177,13 @@ function PromoField() {
   const cart = useCart()
   const p = cart.pricing
   const [draft, setDraft] = React.useState(cart.promoCode)
+  const [previousPromoCode, setPreviousPromoCode] = React.useState(cart.promoCode)
   const [touched, setTouched] = React.useState(false)
 
-  React.useEffect(() => setDraft(cart.promoCode), [cart.promoCode])
+  if (cart.promoCode !== previousPromoCode) {
+    setPreviousPromoCode(cart.promoCode)
+    setDraft(cart.promoCode)
+  }
 
   const apply = (e: React.FormEvent) => {
     e.preventDefault()

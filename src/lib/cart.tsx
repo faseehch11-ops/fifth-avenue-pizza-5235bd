@@ -41,6 +41,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         saved.lines = (saved.lines ?? []).filter((l) =>
           menuById.get(l.itemId)?.sizes.some((s) => s.key === l.size),
         )
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore browser storage after the SSR snapshot hydrates.
         setState({ ...initial, ...saved })
       }
     } catch {
