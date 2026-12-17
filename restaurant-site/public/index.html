@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14110f">
+  <title>Fifth Avenue Pizza | Wood-Fired New York Pizza in Houston</title>
+  <meta name="description" content="Order artisan New York-style wood-fired pizza, wings, calzones, and more from Fifth Avenue Pizza at 7676 Hillmont St, Houston, TX 77040.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="preload" href="/assets/hero.webp" as="image">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Fifth Avenue Pizza",
+    "description": "Artisan New York-style pizza fired in a wood-burning brick oven in Houston.",
+    "servesCuisine": ["New York-style pizza", "Italian-American"],
+    "priceRange": "$$",
+    "address": {"@type":"PostalAddress","streetAddress":"7676 Hillmont St #315","addressLocality":"Houston","addressRegion":"TX","postalCode":"77040","addressCountry":"US"},
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"00:00"}
+    ]
+  }
+  </script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#home" aria-label="Fifth Avenue Pizza home">
+        <span class="monogram" aria-hidden="true">5<span>TH</span></span>
+        <span class="brand-name">FIFTH AVENUE<small><i></i>PIZZA<i></i></small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#about">About</a><a href="#location">Location &amp; Hours</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="button gold nav-order" type="button" data-open-cart><svg aria-hidden="true"><use href="#bag-icon"></use></svg><span>Order Online</span><small id="cart-count" hidden>0</small></button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="shell hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span><strong>NEW YORK TRADITION · ARTISAN &amp; WOOD-FIRED</strong></p>
+        <h1 id="hero-heading">Authentic New York<br class="desktop-break"> Tradition, <em>Wood-Fired</em><br class="desktop-break"> in Houston.</h1>
+        <p class="hero-copy">Hand-stretched dough, vine-ripened tomato sauce, and 800°F brick-oven perfection delivered hot to your door in 77040.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#menu">Order Now <span class="arrow-up" aria-hidden="true"></span></a>
+          <a class="button outline" href="#menu">View Menu <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="trust" aria-label="Restaurant highlights">
+          <li><span class="gold-text" aria-hidden="true">★</span> 4.8 Rated</li>
+          <li><span class="divider" aria-hidden="true"></span>Wood-Fired Brick Oven</li>
+          <li id="delivery-highlight"><span class="divider" aria-hidden="true"></span>Fast Local Delivery</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="promo" aria-label="Grand opening offer">
+      <div class="shell promo-inner">
+        <span class="promo-symbol" aria-hidden="true">✦</span>
+        <div class="promo-copy"><strong>Grand Opening Special</strong><p>Buy any large specialty pizza and get <b>free garlic knots</b> or a <b>10″ cheese pizza.</b></p></div>
+        <button type="button" class="promo-code" id="copy-promo" aria-label="Copy promo code HTOWNNEWYORK"><span>USE CODE</span><b>HTOWNNEWYORK</b><svg aria-hidden="true"><use href="#copy-icon"></use></svg></button>
+      </div>
+    </aside>
+
+    <section class="menu-section section-pad" id="menu" aria-labelledby="menu-heading">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="eyebrow centered"><span></span> THE MENU <span></span></p>
+          <h2 id="menu-heading">Straight From <em>the Oven.</em></h2>
+          <p>New York pies, wood-fired classics, and your favorite sides.</p>
+        </div>
+        <p class="ordering-paused" id="ordering-paused" hidden>Online ordering is currently paused. You can still browse the menu.</p>
+        <div id="menu-tabs" class="menu-tabs" aria-label="Menu categories"></div>
+        <div id="menu-items" class="menu-grid" aria-live="polite"></div>
+        <noscript><p>Enable JavaScript to browse the interactive menu and order online.</p></noscript>
+      </div>
+    </section>
+
+    <section class="craft section-pad" id="about" aria-labelledby="craft-heading">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="eyebrow centered"><span></span> OUR CRAFT <span></span></p>
+          <h2 id="craft-heading">The Fifth Avenue <em>Difference.</em></h2>
+        </div>
+        <div class="craft-grid">
+          <article><span class="craft-icon" aria-hidden="true">72h</span><h3>72-Hour Cold-Fermented Dough</h3><p>Slow fermentation gives our hand-stretched dough a crisp edge, an airy center, and that classic New York chew.</p></article>
+          <article><span class="craft-icon" aria-hidden="true">800°</span><h3>Wood-Fired Brick Oven</h3><p>A flash of hardwood heat chars the crust and melts the mozzarella in about 90 seconds.</p></article>
+          <article><span class="craft-icon" aria-hidden="true">✦</span><h3>Premium Ingredients</h3><p>Whole-milk mozzarella, imported pantry staples, and crushed San Marzano-style tomatoes bring each pie together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad reviews" aria-labelledby="reviews-heading">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="eyebrow centered"><span></span> HOUSTON AT THE TABLE <span></span></p>
+          <h2 id="reviews-heading">The Neighborhood <em>Take.</em></h2>
+          <p>Sample testimonials</p>
+        </div>
+        <div class="reviews-grid">
+          <figure><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“The crust had that perfect crackle at the edge and still folded like a New York slice.”</blockquote><figcaption>On the crust</figcaption></figure>
+          <figure><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Our pizza showed up hot, and the garlic knots barely made it to the table.”</blockquote><figcaption>On local delivery</figcaption></figure>
+          <figure><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“The pepperoni cups and the char took me right back to grabbing a slice in Brooklyn.”</blockquote><figcaption>On the New York flavor</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="catering" id="catering" aria-labelledby="catering-heading">
+      <div class="shell catering-inner">
+        <div><p class="eyebrow"><span></span> CATERING</p><h2 id="catering-heading">Feeding <em>a crowd?</em></h2><p>Build a group order for your office lunch, game night, or next get-together.</p></div>
+        <a class="button gold" href="#menu">Build a Group Order <span class="arrow-up" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section class="section-pad location" id="location" aria-labelledby="location-heading">
+      <div class="shell location-grid">
+        <div>
+          <p class="eyebrow"><span></span> LOCATION &amp; HOURS</p>
+          <h2 id="location-heading">Find Us <em>in Houston.</em></h2>
+          <address id="store-address">7676 Hillmont St #315<br>Houston, TX 77040</address>
+          <a class="store-phone" id="store-phone" hidden></a>
+          <dl class="hours"><div><dt>Sun–Thu</dt><dd data-hours="weekday">11:00 AM – 10:00 PM</dd></div><div><dt>Fri–Sat</dt><dd data-hours="weekend">11:00 AM – 12:00 AM</dd></div></dl>
+          <a class="button outline" id="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=7676+Hillmont+St+%23315%2C+Houston%2C+TX+77040" target="_blank" rel="noopener noreferrer">Get Directions <span class="arrow-up" aria-hidden="true"></span></a>
+        </div>
+        <iframe class="map" title="Map of Fifth Avenue Pizza on Hillmont Street" src="https://maps.google.com/maps?q=7676%20Hillmont%20St%20%23315%2C%20Houston%2C%20TX%2077040&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <a class="brand" href="#home" aria-label="Fifth Avenue Pizza home"><span class="monogram" aria-hidden="true">5<span>TH</span></span><span class="brand-name">FIFTH AVENUE<small><i></i>PIZZA<i></i></small></span></a>
+      <div class="delivery-badges"><p>Search delivery apps</p><div><a data-delivery-app="doorDash" href="https://www.doordash.com/search/store/fifth%20avenue%20pizza/" target="_blank" rel="noopener noreferrer">DoorDash</a><a data-delivery-app="uberEats" href="https://www.ubereats.com/search?q=Fifth%20Avenue%20Pizza%20Houston" target="_blank" rel="noopener noreferrer">Uber Eats</a><a data-delivery-app="grubhub" href="https://www.grubhub.com/search?searchTerm=Fifth%20Avenue%20Pizza%20Houston" target="_blank" rel="noopener noreferrer">Grubhub</a></div></div>
+      <button type="button" class="button gold" data-open-cart>Order Online <span class="arrow-up" aria-hidden="true"></span></button>
+    </div>
+    <div class="shell footer-bottom"><small>© <span id="year">2026</span> Fifth Avenue Pizza</small><small>New York Tradition · Artisan &amp; Wood-Fired</small></div>
+  </footer>
+
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head"><div><p class="eyebrow">FIFTH AVENUE PIZZA</p><h2 id="cart-title">Your Order</h2></div><button type="button" id="close-cart" class="icon-button" aria-label="Close order">×</button></div>
+    <div id="cart-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-bank" aria-hidden="true"><symbol id="bag-icon" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 1V6a3 3 0 1 1 6 0v3"/></symbol><symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol></svg>
+</body>
+</html>

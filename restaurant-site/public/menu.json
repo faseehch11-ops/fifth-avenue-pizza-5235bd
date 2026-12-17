@@ -1,0 +1,37 @@
+{
+  "categories": [
+    ["signature", "Signature NY Pizzas"],
+    ["classic", "Wood-Fired Classics"],
+    ["slice", "Pizza by the Slice"],
+    ["calzone", "Calzones & Stromboli"],
+    ["sides", "Wings & Sides"],
+    ["salads", "Salads"],
+    ["dessert", "Drinks & Desserts"]
+  ],
+  "settings": {
+    "promoCode": "HTOWNNEWYORK",
+    "deliveryZip": "77040",
+    "deliveryFee": 499,
+    "taxBasisPoints": 825,
+    "pickupEstimate": "20–30 min",
+    "deliveryEstimate": "35–50 min"
+  },
+  "items": [
+    {"id":"fifth-avenue","category":"signature","name":"The Fifth Avenue","description":"Cupped pepperoni, whole-milk mozzarella, and our house red sauce on a blistered NY crust.","image":"pepperoni","specialty":true,"sizes":[["10″",1395],["14″",1995],["18″ NY XL",2595]]},
+    {"id":"margherita","category":"signature","name":"The Margherita","description":"Crushed tomatoes, fresh mozzarella, torn basil, and a finish of extra-virgin olive oil.","image":"margherita","tags":["Vegetarian"],"specialty":true,"sizes":[["10″",1295],["14″",1795],["18″ NY XL",2295]]},
+    {"id":"brooklyn-heat","category":"signature","name":"Brooklyn Heat","description":"Cupped pepperoni, Italian sausage, Calabrian chiles, and a drizzle of hot honey.","image":"hot-honey","tags":["Spicy"],"specialty":true,"sizes":[["10″",1495],["14″",2195],["18″ NY XL",2795]]},
+    {"id":"ny-cheese","category":"classic","name":"Classic NY Cheese","description":"House tomato sauce and whole-milk mozzarella on our hand-stretched dough.","image":"margherita","tags":["Vegetarian"],"sizes":[["10″",1095],["14″",1595],["18″ NY XL",2095]]},
+    {"id":"pepperoni","category":"classic","name":"Old-School Pepperoni","description":"Crisped pepperoni cups, mozzarella, and bright house tomato sauce.","image":"pepperoni","sizes":[["10″",1295],["14″",1795],["18″ NY XL",2395]]},
+    {"id":"cheese-slice","category":"slice","name":"NY Cheese Slice","description":"A foldable slice cut from an 18″ classic cheese pie.","image":"margherita","tags":["Vegetarian"],"sizes":[["Slice",395]]},
+    {"id":"pepperoni-slice","category":"slice","name":"Pepperoni Slice","description":"A generous New York slice with crisp pepperoni and melted mozzarella.","image":"pepperoni","sizes":[["Slice",495]]},
+    {"id":"calzone","category":"calzone","name":"Three-Cheese Calzone","description":"Baked dough folded around ricotta, mozzarella, and parmesan, with house red sauce.","image":"calzone","tags":["Vegetarian"],"sizes":[["Regular",1295]]},
+    {"id":"stromboli","category":"calzone","name":"Pepperoni Stromboli","description":"Rolled and wood-fired with pepperoni, mozzarella, and house red sauce for dipping.","sizes":[["Regular",1495]]},
+    {"id":"wings","category":"sides","name":"Brick-Oven Wings","description":"Wood-fired wings tossed in Buffalo sauce, served with ranch.","image":"wings","tags":["Spicy"],"sizes":[["6 wings",1095],["12 wings",1895]]},
+    {"id":"knots","category":"sides","name":"Garlic Knots","description":"Six soft dough knots tossed in garlic butter and topped with parmesan and parsley.","tags":["Vegetarian"],"sizes":[["6 knots",595]]},
+    {"id":"caesar","category":"salads","name":"Classic Caesar","description":"Crisp romaine, shaved parmesan, house croutons, and Caesar dressing.","image":"salad","sizes":[["Regular",895]]},
+    {"id":"chopped","category":"salads","name":"Italian Chopped Salad","description":"Romaine, tomatoes, red onion, pepperoncini, and mozzarella with Italian vinaigrette.","tags":["Vegetarian"],"sizes":[["Regular",995]]},
+    {"id":"cannoli","category":"dessert","name":"Sicilian Cannoli","description":"Two crisp pastry shells filled with sweet ricotta and chocolate chips.","tags":["Vegetarian"],"sizes":[["2 cannoli",695]]},
+    {"id":"soda","category":"dessert","name":"Mexican Coca-Cola","description":"Classic cane-sugar cola served cold in a glass bottle.","sizes":[["12 oz",350]]},
+    {"id":"sparkling","category":"dessert","name":"San Pellegrino","description":"Chilled Italian sparkling mineral water.","sizes":[["500 mL",395]]}
+  ]
+}
