@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14110f">
+  <title>Restaurant Dashboard | Fifth Avenue Pizza</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="admin">
+  <section id="login-screen" class="login-screen" hidden>
+    <form id="login-form" class="admin-card login-card">
+      <a class="brand" href="/" aria-label="Fifth Avenue Pizza storefront"><span class="monogram" aria-hidden="true">5<span>TH</span></span><span class="brand-name">FIFTH AVENUE<small><i></i>PIZZA<i></i></small></span></a>
+      <h1>Restaurant Dashboard</h1>
+      <label>Admin password<input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+      <p class="admin-error" id="login-error" role="alert" hidden></p>
+      <button class="button gold full" type="submit">Sign In</button>
+      <a class="login-back" href="/">← Back to storefront</a>
+    </form>
+  </section>
+  <div id="dashboard" class="admin-layout" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand" href="/" aria-label="Fifth Avenue Pizza storefront"><span class="monogram" aria-hidden="true">5<span>TH</span></span><span class="brand-name">FIFTH AVENUE<small><i></i>PIZZA<i></i></small></span></a>
+      <nav id="admin-nav" aria-label="Restaurant administration">
+        <button type="button" data-section="orders"><span aria-hidden="true">▤</span> Orders</button>
+        <button type="button" data-section="menu"><span aria-hidden="true">≡</span> Menu</button>
+        <button type="button" data-section="payments"><span aria-hidden="true">$</span> Payments</button>
+        <button type="button" data-section="settings"><span aria-hidden="true">◴</span> Ordering &amp; Offers</button>
+        <button type="button" data-section="restaurant"><span aria-hidden="true">⌂</span> Store Details</button>
+        <button type="button" data-section="notifications"><span aria-hidden="true">✉</span> Notifications</button>
+        <button type="button" data-section="account"><span aria-hidden="true">○</span> Account</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" rel="noopener">View storefront</a>
+        <button id="logout" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="admin-main" id="admin-main">
+      <header class="admin-header"><div><p class="eyebrow">RESTAURANT DASHBOARD</p><h1 id="section-title"></h1></div><div id="ordering-status"></div></header>
+      <p id="notice" class="admin-notice" role="status" hidden></p>
+      <div id="section-content"></div>
+    </main>
+  </div>
+  <p class="initial-load" id="initial-load" role="status">Loading dashboard…</p>
+  <dialog class="admin-dialog" id="editor" aria-labelledby="editor-title">
+    <header><h2 id="editor-title"></h2><button class="icon-button" type="button" id="close-editor" aria-label="Close editor">×</button></header>
+    <div id="editor-content"></div>
+  </dialog>
+</body>
+</html>

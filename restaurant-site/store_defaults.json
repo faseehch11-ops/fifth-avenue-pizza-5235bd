@@ -1,0 +1,35 @@
+{
+  "payments": [
+    {
+      "id": "p-pay",
+      "name": "P Pay",
+      "url": "https://check.ppay.club/pay.php?uid=p9Ewp",
+      "options": "Cash App · Google Pay · Apple Pay",
+      "usernameLabel": "P Pay username",
+      "enabled": true
+    }
+  ],
+  "restaurant": {
+    "street": "7676 Hillmont St #315",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77040",
+    "phone": "",
+    "weekdayOpen": "11:00",
+    "weekdayClose": "22:00",
+    "weekendOpen": "11:00",
+    "weekendClose": "00:00",
+    "doorDash": "https://www.doordash.com/search/store/fifth%20avenue%20pizza/",
+    "uberEats": "https://www.ubereats.com/search?q=Fifth%20Avenue%20Pizza%20Houston",
+    "grubhub": "https://www.grubhub.com/search?searchTerm=Fifth%20Avenue%20Pizza%20Houston",
+    "showReviews": true
+  },
+  "settings": {
+    "orderingEnabled": true,
+    "pickupEnabled": true,
+    "deliveryEnabled": true,
+    "promoEnabled": true,
+    "promoTitle": "Grand Opening Special",
+    "promoText": "Buy any large specialty pizza and get free garlic knots or a 10″ cheese pizza."
+  }
+}
