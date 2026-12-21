@@ -5,6 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { handler } from "../backend/api.mjs";
 import { initialize } from "../backend/db.mjs";
 import { drainEmails } from "../backend/notifications.mjs";
+import { createVercelHandler } from "../api/restaurant.js";
 
 const secret = "integration-testing-admin";
 const headers = { "Content-Type": "application/json", "X-Pizza-Admin": "1" };
@@ -30,6 +31,20 @@ test("Netlify API handles checkout, protected receipts, admin settings, email re
   const publicMenu = await (await get("/menu.json")).json();
   assert.equal(publicMenu.payments[0].name, "P Pay");
   assert.equal(publicMenu.items.length, 16);
+  const vercel = createVercelHandler(async () => pool, { PIZZA_ADMIN_PASSWORD: secret });
+  const rewrittenMenu = await vercel(new Request("https://pizza.example/api/restaurant?__pizzaRoute=menu"));
+  assert.equal(rewrittenMenu.status, 200);
+  assert.equal((await rewrittenMenu.json()).items.length, 16);
+  const rewrittenLogin = await vercel(new Request("https://pizza.example/api/restaurant?__pizzaRoute=admin/login", {
+    method: "POST", headers, body: JSON.stringify({ password: secret }),
+  }));
+  assert.equal(rewrittenLogin.status, 200);
+  const rewrittenCookie = rewrittenLogin.headers.get("set-cookie").split(";")[0];
+  const rewrittenOrders = await vercel(new Request("https://pizza.example/api/restaurant?__pizzaRoute=admin/orders&page=2", {
+    headers: { cookie: rewrittenCookie },
+  }));
+  assert.equal(rewrittenOrders.status, 200);
+  assert.equal((await rewrittenOrders.json()).page, 2);
   assert.equal((await get("/api/admin/notifications")).status, 401);
   assert.equal((await post("/api/admin/login", { password: "wrong-password" })).status, 401);
   const login = await post("/api/admin/login", { password: secret });

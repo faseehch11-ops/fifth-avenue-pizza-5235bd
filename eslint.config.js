@@ -28,7 +28,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['netlify-site/{backend,netlify,test}/**/*.mjs'],
+    files: ['netlify-site/{backend,netlify,test}/**/*.mjs', 'netlify-site/api/*.js'],
     languageOptions: {
       globals: {
         AbortSignal: 'readonly',

@@ -1,4 +1,5 @@
 import { getDatabase } from "@netlify/database";
+import { attachDatabasePool } from "@vercel/functions";
 import menu from "../public/menu-fallback.json" with { type: "json" };
 import extras from "./settings.json" with { type: "json" };
 
@@ -93,9 +94,12 @@ let connection;
 export async function database() {
   if (!connection) {
     connection = (async () => {
-      const connectionString = process.env.PIZZA_DATABASE_URL;
+      const vercel = process.env.VERCEL === "1";
+      const connectionString = process.env.PIZZA_DATABASE_URL ||
+        (vercel ? process.env.DATABASE_URL || process.env.POSTGRES_URL : undefined);
       const { pool } = getDatabase(connectionString ? { connectionString } : undefined);
       pool.on("error", () => console.error("Pizza database connection closed unexpectedly."));
+      if (vercel) attachDatabasePool(pool);
       await initialize(pool);
       return pool;
     })().catch((error) => {

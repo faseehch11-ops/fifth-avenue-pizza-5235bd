@@ -1,8 +1,8 @@
-# Fifth Avenue Pizza on Netlify
+# Fifth Avenue Pizza
 
 This project serves the restaurant website from Netlify and runs checkout, admin settings, and payment-slip uploads in Netlify Functions. Netlify Database stores the menu, orders, receipts, sessions, and email queue. A scheduled function sends payment-slip alerts through Resend.
 
-## Deploy
+## Deploy on Netlify
 
 1. Extract the ZIP. Import the project folder as the base directory of a Netlify site through Git, or deploy it with the Netlify CLI. Netlify Drop only publishes static files.
 2. Attach **Netlify Database** to the site so its Functions have access to `NETLIFY_DB_URL`. For an existing external PostgreSQL database, set the Functions-scoped `PIZZA_DATABASE_URL` instead. Use a database role that can create tables. The functions initialize tables with the prefix `pizza_` on first use.
@@ -19,6 +19,15 @@ npx netlify-cli deploy --prod --dir=public --functions=netlify/functions
 ```
 
 Link the intended site and attach its database before publishing. The publish folder is `public`, and the functions live in `netlify/functions`. Use a new site for a separate launch if your current site is already serving customers.
+
+## Deploy on Vercel
+
+1. In Vercel, import this repository using the branch that contains `netlify-site/`. If the project is already imported, set its **Production Branch** to that branch.
+2. Set **Root Directory** to `netlify-site`, **Framework Preset** to **Other**, and **Output Directory** to `public`. The included `vercel.json` routes the storefront, `/admin`, and the API through the correct Vercel handlers.
+3. Connect a PostgreSQL database and set the production environment variable `PIZZA_DATABASE_URL` to its connection URL. A Vercel database integration that supplies `DATABASE_URL` or `POSTGRES_URL` also works. The database role needs permission to create the application's tables. Set `PIZZA_ADMIN_PASSWORD` to your initial admin password and redeploy.
+4. For email alerts, set `PIZZA_RESEND_API_KEY` and `CRON_SECRET` and redeploy. Use a randomly generated secret of at least 16 characters for `CRON_SECRET`. Enable alerts from **Admin → Notifications**. Vercel processes queued mail after a receipt upload or test request, with a daily scheduled retry.
+
+Visit the assigned production URL and open `/menu.json` to check the database connection. Open `/admin` to sign in.
 
 ## Check the new site
 
