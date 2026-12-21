@@ -9,7 +9,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['restaurant-site/public/*.js'],
+    files: ['restaurant-site/public/*.js', 'netlify-site/public/*.js'],
     languageOptions: {
       globals: {
         AbortSignal: 'readonly',
@@ -24,6 +24,21 @@ export default tseslint.config(
         setTimeout: 'readonly',
         URLSearchParams: 'readonly',
         window: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['netlify-site/{backend,netlify,test}/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        AbortSignal: 'readonly',
+        Buffer: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+        process: 'readonly',
+        Request: 'readonly',
+        Response: 'readonly',
+        URL: 'readonly',
       },
     },
   },
